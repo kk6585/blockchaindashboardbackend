@@ -1,0 +1,95 @@
+[
+  {
+    "id": "OFF_HOURS",
+    "name": "Off-hours transaction",
+    "severity": "medium",
+    "enabled": true,
+    "condition": {
+      "type": "off_hours",
+      "startHour": 6,
+      "endHour": 20
+    },
+    "explanation": "Transaction occurred outside expected operating hours.",
+    "evidence": ["timestamp", "client.expectedBehavior"]
+  },
+  {
+    "id": "WEEKEND_ACTIVITY",
+    "name": "Weekend activity",
+    "severity": "medium",
+    "enabled": true,
+    "condition": {
+      "type": "weekend"
+    },
+    "explanation": "Transaction occurred during a weekend review window.",
+    "evidence": ["timestamp"]
+  },
+  {
+    "id": "FULL_BALANCE_WITHDRAWAL",
+    "name": "Full-balance withdrawal",
+    "severity": "high",
+    "enabled": true,
+    "condition": {
+      "type": "full_balance_withdrawal",
+      "minimumPercent": 0.9
+    },
+    "explanation": "Withdrawal consumed at least 90% of the available balance.",
+    "evidence": ["amount", "balanceBefore", "balanceAfter"]
+  },
+  {
+    "id": "AMOUNT_THRESHOLD",
+    "name": "Large value transaction",
+    "severity": "medium",
+    "enabled": true,
+    "condition": {
+      "type": "amount_threshold",
+      "amount": 10000
+    },
+    "explanation": "Transaction value exceeds the configured review threshold.",
+    "evidence": ["amount", "token"]
+  },
+  {
+    "id": "UNKNOWN_COUNTERPARTY",
+    "name": "Unknown counterparty",
+    "severity": "high",
+    "enabled": true,
+    "condition": {
+      "type": "unknown_counterparty"
+    },
+    "explanation": "Destination wallet is not mapped to a known client or approved entity.",
+    "evidence": ["toWallet"]
+  },
+  {
+    "id": "NEW_DESTINATION",
+    "name": "First-time destination",
+    "severity": "medium",
+    "enabled": true,
+    "condition": {
+      "type": "new_destination"
+    },
+    "explanation": "This client wallet has not previously sent funds to the destination wallet in the local evidence set.",
+    "evidence": ["fromWallet", "toWallet"]
+  },
+  {
+    "id": "RAPID_CYCLING",
+    "name": "Rapid deposit-withdrawal cycling",
+    "severity": "medium",
+    "enabled": true,
+    "condition": {
+      "type": "rapid_cycling",
+      "windowMinutes": 30
+    },
+    "explanation": "Deposit and withdrawal occurred within the configured sequence window.",
+    "evidence": ["sequenceId", "timestamp", "functionName"]
+  },
+  {
+    "id": "FAILED_EXECUTION",
+    "name": "Failed contract execution",
+    "severity": "medium",
+    "enabled": true,
+    "condition": {
+      "type": "failed_execution"
+    },
+    "explanation": "The smart contract call failed or reverted.",
+    "evidence": ["status"]
+  }
+]

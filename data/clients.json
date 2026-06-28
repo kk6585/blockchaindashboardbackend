@@ -1,0 +1,59 @@
+[
+  {
+    "id": "CL-001",
+    "name": "Aarav Mehta",
+    "kycStatus": "Verified",
+    "expectedBehavior": "Monthly deposits between 09:00 and 18:00, low withdrawal frequency.",
+    "country": "United Kingdom",
+    "riskProfile": "Medium",
+    "businessType": "Retail Saver",
+    "wallets": [
+      {
+        "address": "0x8A1f...9042",
+        "blockchain": "Ethereum",
+        "owner": "Aarav Mehta",
+        "walletType": "Customer Passbook",
+        "riskRating": "Medium",
+        "status": "Active"
+      }
+    ]
+  },
+  {
+    "id": "CL-002",
+    "name": "Northstar Imports Ltd",
+    "kycStatus": "Verified",
+    "expectedBehavior": "Supplier payments on weekdays with invoices matched within 7 days.",
+    "country": "United Kingdom",
+    "riskProfile": "Medium",
+    "businessType": "SME Importer",
+    "wallets": [
+      {
+        "address": "0x41Bd...7120",
+        "blockchain": "Ethereum",
+        "owner": "Northstar Imports Ltd",
+        "walletType": "Corporate Treasury",
+        "riskRating": "Medium",
+        "status": "Active"
+      }
+    ]
+  },
+  {
+    "id": "CL-003",
+    "name": "Priya Nair",
+    "kycStatus": "Verified",
+    "expectedBehavior": "Salary credit and card settlement transfers during business hours.",
+    "country": "United Kingdom",
+    "riskProfile": "Low",
+    "businessType": "Premier Banking",
+    "wallets": [
+      {
+        "address": "0x9cD0...1188",
+        "blockchain": "Ethereum",
+        "owner": "Priya Nair",
+        "walletType": "Customer Passbook",
+        "riskRating": "Low",
+        "status": "Active"
+      }
+    ]
+  }
+]

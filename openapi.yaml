@@ -1,0 +1,124 @@
+openapi: 3.0.3
+info:
+  title: Blockchain Transaction Intelligence API
+  version: 2.0.0
+  description: Requirement-aligned backend for decoded blockchain JSON, client-wallet mapping, contract semantics, explainable anomaly detection, role-specific narratives, investigations, timelines, reports, and search.
+servers:
+  - url: http://127.0.0.1:8787
+paths:
+  /api/health:
+    get:
+      summary: Health and integration status
+      responses:
+        "200": {description: OK}
+  /api/domain-model:
+    get:
+      summary: Domain model and processing flow
+      responses:
+        "200": {description: Domain entities and intelligence pipeline}
+  /api/clients:
+    get:
+      summary: List clients with wallets, KYC, expected behaviour, country, risk profile, and business type
+      responses:
+        "200": {description: Clients}
+  /api/clients/{clientId}:
+    get:
+      summary: Get a client
+      parameters:
+        - {in: path, name: clientId, required: true, schema: {type: string}}
+      responses:
+        "200": {description: Client}
+        "404": {description: Not found}
+  /api/wallets/{address}:
+    get:
+      summary: Map a wallet address to a client and wallet risk profile
+      parameters:
+        - {in: path, name: address, required: true, schema: {type: string}}
+      responses:
+        "200": {description: Wallet profile or unmapped wallet profile}
+  /api/contracts:
+    get:
+      summary: List smart contract metadata and function business meanings
+      responses:
+        "200": {description: Contracts}
+  /api/risk-rules:
+    get:
+      summary: List configurable anomaly and risk rules
+      responses:
+        "200": {description: Rules}
+  /api/transactions:
+    get:
+      summary: Search enriched transactions
+      parameters:
+        - {in: query, name: q, schema: {type: string}}
+        - {in: query, name: risk, schema: {type: string, enum: [low, medium, high, critical]}}
+        - {in: query, name: client, schema: {type: string}}
+        - {in: query, name: wallet, schema: {type: string}}
+        - {in: query, name: contract, schema: {type: string}}
+        - {in: query, name: scenario, schema: {type: string}}
+        - {in: query, name: dateFrom, schema: {type: string, format: date}}
+        - {in: query, name: dateTo, schema: {type: string, format: date}}
+      responses:
+        "200": {description: Enriched transactions}
+    post:
+      summary: Add decoded transaction JSON
+      responses:
+        "201": {description: Created transactions}
+  /api/transactions/upload:
+    post:
+      summary: Upload one or more decoded blockchain transactions
+      responses:
+        "201": {description: Created transactions}
+  /api/transactions/{transactionId}:
+    get:
+      summary: Get one enriched transaction
+      parameters:
+        - {in: path, name: transactionId, required: true, schema: {type: string}}
+      responses:
+        "200": {description: Enriched transaction}
+        "404": {description: Not found}
+  /api/risk-score:
+    post:
+      summary: Calculate explainable risk score for a transaction id or supplied transaction object
+      responses:
+        "200": {description: Risk score, drivers, and anomalies}
+  /api/detect-anomalies:
+    post:
+      summary: Run anomaly detection for a transaction id or supplied transaction object
+      responses:
+        "200": {description: Anomaly flags with explanations and evidence fields}
+  /api/generate-narrative:
+    post:
+      summary: Generate role-specific intelligence for compliance, RM, auditor, or FCA audiences
+      responses:
+        "200": {description: Narrative and transaction evidence}
+  /api/timeline:
+    post:
+      summary: Build chronological transaction intelligence timeline
+      responses:
+        "200": {description: Timeline events and summary}
+  /api/investigation:
+    post:
+      summary: Create investigation with transactions, detected risks, evidence, analyst notes, status, and final decision
+      responses:
+        "201": {description: Investigation}
+  /api/investigations:
+    get:
+      summary: List investigations
+      responses:
+        "200": {description: Investigations}
+  /api/search:
+    get:
+      summary: Structured search alias for transactions
+      responses:
+        "200": {description: Enriched matching transactions}
+  /api/report/html:
+    get:
+      summary: Export HTML report
+      responses:
+        "200": {description: HTML report}
+  /api/report/pdf:
+    get:
+      summary: Export minimal PDF report
+      responses:
+        "200": {description: PDF report}

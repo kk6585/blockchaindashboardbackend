@@ -1,0 +1,181 @@
+{
+  "info": {
+    "_postman_id": "1fb8b6c5-8144-4c0e-a6f7-bti-aligned",
+    "name": "Blockchain Transaction Intelligence API - Requirement Aligned",
+    "description": "Aligned backend API collection for decoded blockchain JSON ingestion, client/wallet mapping, smart-contract semantics, risk scoring, anomaly detection, audience-specific narratives, investigations, timelines, reports, search, and optional Ethereum RPC.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8787", "type": "string"},
+    {"key": "transactionId", "value": "TX-1002", "type": "string"},
+    {"key": "clientId", "value": "CL-003", "type": "string"},
+    {"key": "wallet", "value": "0x9cD0...1188", "type": "string"},
+    {"key": "role", "value": "compliance", "type": "string"},
+    {"key": "query", "value": "unknown counterparty", "type": "string"},
+    {"key": "risk", "value": "high", "type": "string"},
+    {"key": "dateFrom", "value": "2025-10-01", "type": "string"},
+    {"key": "dateTo", "value": "2025-10-31", "type": "string"},
+    {"key": "realTxHash", "value": "0xrealEthereumTransactionHash", "type": "string"}
+  ],
+  "item": [
+    {
+      "name": "Platform",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/health"}
+        },
+        {
+          "name": "GET Domain Model",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/domain-model"}
+        }
+      ]
+    },
+    {
+      "name": "Reference Data",
+      "item": [
+        {
+          "name": "GET Clients",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/clients"}
+        },
+        {
+          "name": "GET Client By ID",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/clients/{{clientId}}"}
+        },
+        {
+          "name": "GET Wallet Mapping",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/wallets/{{wallet}}"}
+        },
+        {
+          "name": "GET Smart Contracts",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/contracts"}
+        },
+        {
+          "name": "GET Risk Rules",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/risk-rules"}
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "GET Search Transactions",
+          "request": {
+            "method": "GET",
+            "description": "Search enriched transactions by natural-language q, risk, client, wallet, contract, scenario, and date window.",
+            "url": "{{baseUrl}}/api/transactions?q={{query}}&risk={{risk}}&dateFrom={{dateFrom}}&dateTo={{dateTo}}"
+          }
+        },
+        {
+          "name": "GET Transaction By ID",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/transactions/{{transactionId}}"}
+        },
+        {
+          "name": "POST Upload Decoded Blockchain JSON",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactions\": [\n    {\n      \"id\": \"TX-2001\",\n      \"transactionHash\": \"0xabc123...demo\",\n      \"blockNumber\": 185000,\n      \"timestamp\": \"2025-10-30T21:10:00+00:00\",\n      \"chain\": \"Ethereum\",\n      \"gasUsed\": 51000,\n      \"gasPrice\": 22,\n      \"status\": \"Confirmed\",\n      \"fromWallet\": \"0x8A1f...9042\",\n      \"toWallet\": \"0xEE70...A933\",\n      \"contractAddress\": \"0xD1g1talPassbook\",\n      \"contract\": \"DigitalPassbook\",\n      \"functionName\": \"withdrawFromPassbook\",\n      \"methodSignature\": \"0x2e1a7d4d\",\n      \"token\": \"GBP\",\n      \"amount\": 500,\n      \"value\": 500,\n      \"fee\": 2.1,\n      \"nonce\": 83,\n      \"logs\": [],\n      \"decodedParameters\": {\"account\": \"0x8A1f...9042\", \"amount\": 500},\n      \"eventLogs\": [{\"event\": \"Withdrawal\", \"amount\": 500}],\n      \"balanceBefore\": 2000,\n      \"balanceAfter\": 1500,\n      \"scenario\": \"counterparty\"\n    }\n  ]\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/api/transactions/upload"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Intelligence",
+      "item": [
+        {
+          "name": "POST Risk Score",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"transactionId\": \"{{transactionId}}\"\n}", "options": {"raw": {"language": "json"}}},
+            "url": "{{baseUrl}}/api/risk-score"
+          }
+        },
+        {
+          "name": "POST Detect Anomalies",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"transactionId\": \"{{transactionId}}\"\n}", "options": {"raw": {"language": "json"}}},
+            "url": "{{baseUrl}}/api/detect-anomalies"
+          }
+        },
+        {
+          "name": "POST Generate Narrative - Variable Role",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"transactionId\": \"{{transactionId}}\",\n  \"role\": \"{{role}}\"\n}", "options": {"raw": {"language": "json"}}},
+            "url": "{{baseUrl}}/api/generate-narrative"
+          }
+        },
+        {
+          "name": "POST Timeline",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"transactionIds\": [\"TX-1002\", \"TX-1003\", \"TX-1004\"]\n}", "options": {"raw": {"language": "json"}}},
+            "url": "{{baseUrl}}/api/timeline"
+          }
+        },
+        {
+          "name": "POST Investigation",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"transactionIds\": [\"TX-1002\", \"TX-1005\"],\n  \"analystNotes\": \"Review off-hours full-balance withdrawal and unknown counterparty exposure.\",\n  \"currentStatus\": \"Open\"\n}", "options": {"raw": {"language": "json"}}},
+            "url": "{{baseUrl}}/api/investigation"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports And Search",
+      "item": [
+        {
+          "name": "GET Structured Search",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/search?risk={{risk}}&client=Priya&wallet={{wallet}}&contract=DigitalPassbook"}
+        },
+        {
+          "name": "GET HTML Report",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/report/html?role={{role}}&q=FCA%20relevant%20exceptions&dateFrom={{dateFrom}}&dateTo={{dateTo}}"}
+        },
+        {
+          "name": "GET PDF Report",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/report/pdf?role=fca&q=FCA%20relevant%20exceptions"}
+        }
+      ]
+    },
+    {
+      "name": "Blockchain RPC",
+      "description": "Requires ETH_RPC_URL in .env and a real Ethereum transaction hash.",
+      "item": [
+        {
+          "name": "POST Preview Real Ethereum Transaction",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"txHash\": \"{{realTxHash}}\"\n}", "options": {"raw": {"language": "json"}}},
+            "url": "{{baseUrl}}/api/blockchain/rpc/transaction"
+          }
+        },
+        {
+          "name": "POST Import Real Ethereum Transaction",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"txHash\": \"{{realTxHash}}\"\n}", "options": {"raw": {"language": "json"}}},
+            "url": "{{baseUrl}}/api/blockchain/rpc/import"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "address": "0xD1g1talPassbook",
+    "name": "DigitalPassbook",
+    "contractType": "Customer Value Store",
+    "version": "1.2.0",
+    "functions": {
+      "depositToPassbook": {
+        "category": "Deposit",
+        "businessMeaning": "Customer or bank treasury funded a digital passbook balance."
+      },
+      "withdrawFromPassbook": {
+        "category": "Withdrawal",
+        "businessMeaning": "Customer withdrew funds from the digital passbook contract."
+      },
+      "transfer": {
+        "category": "Transfer",
+        "businessMeaning": "Value moved between wallets."
+      },
+      "approve": {
+        "category": "Approval",
+        "businessMeaning": "Wallet granted another address permission to spend tokens."
+      }
+    }
+  }
+]
